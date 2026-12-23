@@ -31,7 +31,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                bat 'dotnet test Tests/Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=TestResults.trx" --results-directory TestResults'
+                bat 'dotnet test Tests/Tests.csproj --configuration Release --no-build --no-restore --logger "trx;LogFileName=TestResults.trx" --results-directory TestResults'
             }
         }
 
