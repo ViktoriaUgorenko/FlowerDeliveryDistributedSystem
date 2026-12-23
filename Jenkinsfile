@@ -46,7 +46,8 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                bat 'kubectl set image deployment/flower-server server=flower-server:%BUILD_NUMBER%'
+                bat 'kubectl set image deployment/flower-server-wrong server=flower-server:%BUILD_NUMBER%'
+              //bat 'kubectl set image deployment/flower-server server=flower-server:%BUILD_NUMBER%'
                 bat 'kubectl rollout status deployment/flower-server --timeout=180s'
                 bat 'kubectl get deployment flower-server'
                 bat 'kubectl get pods -l app=flower-server'
