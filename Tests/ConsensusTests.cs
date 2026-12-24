@@ -9,8 +9,8 @@ public class ConsensusTests
     public void DefaultClusterCreatesFiveDistinctConnectedFollowers()
     {
         var cluster = new ConsensusCluster();
-      Assert.Equal(999, cluster.Nodes.Count);
-    //   Assert.Equal(5, cluster.Nodes.Count);
+    //   Assert.Equal(999, cluster.Nodes.Count);
+      Assert.Equal(5, cluster.Nodes.Count);
         Assert.Equal(5, cluster.Nodes.Select(node => node.Id).Distinct().Count());
         Assert.All(cluster.Nodes, node =>
         {
