@@ -1,7 +1,5 @@
 pipeline {
-  agent {
-    label 'windows-agent'
-}
+  agent any
 
     options {
         timestamps()
