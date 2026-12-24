@@ -1,5 +1,5 @@
 pipeline {
-  agent any
+    agent any
 
     options {
         timestamps()
@@ -19,36 +19,35 @@ pipeline {
 
         stage('Restore') {
             steps {
-                bat 'dotnet restore DistributedSystem.sln'
+                sh 'dotnet restore DistributedSystem.sln'
             }
         }
 
         stage('Build') {
             steps {
-                bat 'dotnet build DistributedSystem.sln --configuration Release --no-restore'
+                sh 'dotnet build DistributedSystem.sln --configuration Release --no-restore'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'dotnet test Tests/Tests.csproj --configuration Release --no-build --no-restore --logger "trx;LogFileName=TestResults.trx" --results-directory TestResults'
+                sh 'dotnet test Tests/Tests.csproj --configuration Release --no-build --no-restore --logger "trx;LogFileName=TestResults.trx" --results-directory TestResults'
             }
         }
 
         stage('Package') {
             steps {
-                bat 'docker build --file Server/Dockerfile --tag flower-server:%BUILD_NUMBER% .'
-                bat 'docker image inspect flower-server:%BUILD_NUMBER%'
+                sh 'docker build --file Server/Dockerfile --tag flower-server:$BUILD_NUMBER .'
+                sh 'docker image inspect flower-server:$BUILD_NUMBER'
             }
         }
 
         stage('Deploy') {
             steps {
-             // bat 'kubectl set image deployment/flower-server-wrong server=flower-server:%BUILD_NUMBER%'
-             bat 'kubectl set image deployment/flower-server server=flower-server:%BUILD_NUMBER%'
-                bat 'kubectl rollout status deployment/flower-server --timeout=180s'
-                bat 'kubectl get deployment flower-server'
-                bat 'kubectl get pods -l app=flower-server'
+                sh 'kubectl set image deployment/flower-server server=flower-server:$BUILD_NUMBER'
+                sh 'kubectl rollout status deployment/flower-server --timeout=180s'
+                sh 'kubectl get deployment flower-server'
+                sh 'kubectl get pods -l app=flower-server'
             }
         }
     }
